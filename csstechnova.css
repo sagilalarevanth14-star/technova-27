@@ -53,7 +53,6 @@ footer{padding:32px 0;color:var(--muted);font-size:.95rem}
 @media(min-width:760px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* ---- Technova additions ---- */
 .about p{color:var(--muted);margin:0}
 .about h3{margin:0 0 6px}
 .about-list li{margin-bottom:6px}
