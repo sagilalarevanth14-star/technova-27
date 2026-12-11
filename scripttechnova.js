@@ -7,7 +7,6 @@ var CATS=[
 {id:"gaming",n:"Gaming",c:"#2f9e44",b:"Esports brackets and casual tournaments.",p:"Prize pool: ₹30,000",r:["Bring your own peripherals","Squads of 4 for team games","Fair play monitored"]},
 {id:"workshops",n:"Workshops",c:"#b7791f",b:"Hands-on sessions led by industry mentors.",p:"Free with registration",r:["Seats are limited","Bring a laptop where noted","Certificates for full attendance"]}];
 
-/* Events spread over about 6 months (19 Dec 2026 to 10 Jun 2027): [name, category, date, time, venue] */
 var EV=[
 ["Intro to Python Workshop","workshops","2026-12-19","11:00","Room 204"],
 ["Winter Open Mic","cultural","2026-12-22","17:00","Main Stage"],
@@ -44,7 +43,6 @@ var EV=[
 ["Capstone Hackathon","coding","2027-06-05","10:00","Lab Block A"],
 ["Technova Gaming Finale","gaming","2027-06-10","12:00","Esports Zone"]];
 
-/* About each event: [description, team size, duration] */
 var INFO={
 "Intro to Python Workshop":["Start from zero with variables, loops and functions, then finish a small project before you leave. No experience needed.","Individual","2 hours"],
 "Winter Open Mic":["A relaxed stage for songs, poems, stand-up and short acts. Sign up at the door and get five minutes in the spotlight.","Solo or duo","3 hours"],
@@ -81,13 +79,11 @@ var INFO={
 "Capstone Hackathon":["A longer hackathon to build a bigger project. Past finalists and mentors will be on the judging panel.","Teams of up to 4","24 hours"],
 "Technova Gaming Finale":["The final tournament of the year. Winners from the league and earlier events face off on the big screen.","Squads of 4","6 hours"]};
 
-/* Speakers: [name, role, talk, about, session] */
 var SPK=[
 ["Dr. D. Vasudevan","Keynote speaker · Computing and AI","“AI in everyday life”","Researcher and teacher who explains how machine learning shows up in phones, hospitals and classrooms. Expect live demos and plenty of questions.","Fri 19 Feb, 09:30 · Main Stage"],
 ["Mrs Revathi","Guest of honour · Literature and the arts","“The stage and the page”","Writer, debate coach and long-time mentor of student poets and performers. She will judge the Literary events and open Slam Poetry Night.","Sat 20 Feb, 17:30 · Open Amphitheatre"],
 ["Mr Ashwa Vardhan","Industry mentor · Robotics and gaming","“From garage bots to game engines”","Engineer who builds robots and game tools. He leads the Bot Arena briefing and a talk on turning a hobby project into a career.","Sun 21 Feb, 13:00 · Arena Court"]];
 
-/* Pictures for each event type (inline SVG, coloured by the category colour) */
 var ART={
 coding:'<rect class="fg" x="60" y="20" width="200" height="112" rx="12"/><circle class="wh" cx="78" cy="34" r="5"/><circle class="wh" cx="94" cy="34" r="5"/><circle class="wh" cx="110" cy="34" r="5"/><rect class="wh" x="70" y="48" width="180" height="76" rx="6"/><rect class="fg" x="82" y="58" width="70" height="8" rx="4"/><rect class="fg" x="96" y="74" width="100" height="8" rx="4" opacity=".8"/><rect class="fg" x="96" y="90" width="56" height="8" rx="4" opacity=".8"/><rect class="fg" x="82" y="106" width="84" height="8" rx="4"/><text x="196" y="116">&lt;/&gt;</text>',
 robotics:'<rect class="fg" x="105" y="42" width="110" height="82" rx="16"/><rect class="fg" x="92" y="68" width="13" height="30" rx="5"/><rect class="fg" x="215" y="68" width="13" height="30" rx="5"/><path class="ln" d="M160 42V24"/><circle class="fg" cx="160" cy="18" r="8"/><circle class="wh" cx="138" cy="78" r="13"/><circle class="wh" cx="182" cy="78" r="13"/><circle class="fg" cx="138" cy="78" r="5"/><circle class="fg" cx="182" cy="78" r="5"/><rect class="wh" x="135" y="102" width="50" height="9" rx="4"/><circle class="ln" cx="262" cy="108" r="14" stroke-dasharray="7 5"/><circle class="ln" cx="58" cy="40" r="10" stroke-dasharray="5 4"/>',
@@ -97,7 +93,6 @@ gaming:'<rect class="fg" x="70" y="50" width="180" height="78" rx="39"/><rect cl
 workshops:'<rect class="fg" x="82" y="28" width="156" height="94" rx="9"/><rect class="wh" x="91" y="37" width="138" height="76" rx="4"/><rect class="fg" x="60" y="122" width="200" height="11" rx="5"/><circle class="fg" cx="160" cy="68" r="17"/><rect class="fg" x="152" y="87" width="16" height="9" rx="3"/><path class="ln" d="M118 56l10 6M202 56l-10 6M160 40V46M116 90l9-5M204 90l-9-5" stroke-width="4"/>'};
 function art(id){return '<svg class="art" viewBox="0 0 320 150" role="img" aria-label="'+id+' illustration"><rect class="bg" width="320" height="150" rx="10"/>'+ART[id]+'</svg>'}
 
-/* Team for each category: [coordinator, [members]]. Replace these sample names with your real ones. */
 var TEAM={
 coding:["Aarav Mehta",["Ishita Rao","Karan Patel","Neha Sharma","Rohan Iyer"]],
 robotics:["Vikram Nair",["Ananya Das","Siddharth Menon","Pooja Reddy","Arjun Verma"]],
@@ -123,11 +118,9 @@ $("spk").innerHTML=SPK.map(function(s,i){
   var ini=s[0].replace(/^(Dr\.|Mrs|Mr|Ms)\s+/,"").replace(/\./g,"").split(" ").map(function(w){return w[0]}).join("");
   return '<div class="card" style="--c:'+CATS[i*2].c+'"><div class="av">'+ini+'</div><h3>'+s[0]+'</h3><p class="spk-role">'+s[1]+'</p><p class="spk-talk">'+s[2]+'</p><p>'+s[3]+'</p><p class="spk-when">'+s[4]+'</p></div>'}).join("");
 
-/* stats on the home page */
 var totalDays=dnum(EV.map(function(e){return e[2]}).sort().pop())-dnum(EV.map(function(e){return e[2]}).sort()[0])+1;
 $("stats").innerHTML=[[CATS.length,"categories"],[EV.length,"events"],[Math.round(totalDays/30.4),"months of events"],["₹2,00,000+","in prizes"]].map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("");
 
-/* rows with a live timer for every event */
 function rowHtml(e){var c=cat(e[1]);
   return '<div class="row" role="button" tabindex="0" data-ev="'+EV.indexOf(e)+'" aria-label="Details and registration for '+e[0]+'" style="--c:'+c.c+'"><div><b>'+e[0]+'</b><small>'+fmt(e[2])+', '+e[3]+' · '+e[4]+'</small></div><div class="side"><span class="tm" data-t="'+stamp(e)+'">--</span><span class="pill">'+c.n+'</span><span class="rg">Details ›</span></div></div>'}
 function listHtml(list){
@@ -144,7 +137,6 @@ function tickAll(){var now=Date.now();
     var s=Math.floor(d/1000),dd=Math.floor(s/86400),hh=String(Math.floor(s%86400/3600)).padStart(2,"0"),mm=String(Math.floor(s%3600/60)).padStart(2,"0"),ss=String(s%60).padStart(2,"0");
     el.textContent=(dd?dd+"d ":"")+hh+"h "+mm+"m "+ss+"s"})}
 
-/* routing */
 var VIEWS=["home","events","schedule","sponsors"];
 function route(){
   var id=location.hash.slice(1)||"home",v=id;
@@ -163,7 +155,6 @@ function route(){
 }
 window.addEventListener("hashchange",route);route();
 
-/* schedule filter */
 var ALLD=EV.map(function(e){return e[2]}).sort(),FIRST=ALLD[0],LAST=ALLD[ALLD.length-1];
 var MFULL=["January","February","March","April","May","June","July","August","September","October","November","December"];
 var DATEF=[["all","All dates"]];
@@ -184,7 +175,6 @@ $("v-schedule").addEventListener("click",function(e){var t=e.target;if(t.dataset
 sched();
 tickAll();setInterval(tickAll,1000);
 
-/* events page: pick a future date */
 var pd=$("pday"),pres=$("pres");
 function p2(n){return String(n).padStart(2,"0")}
 var t0=new Date(),todayS=t0.getFullYear()+"-"+p2(t0.getMonth()+1)+"-"+p2(t0.getDate());
@@ -202,7 +192,6 @@ function showDay(){
 }
 pd.addEventListener("change",showDay);showDay();
 
-/* event details */
 var curEv=0;
 function openEvent(i){
   var e=EV[i],c=cat(e[1]),f=INFO[e[0]]||["Details coming soon.","Open to all","To be announced"];curEv=i;
@@ -216,7 +205,6 @@ function openEvent(i){
 $("ereg").onclick=function(){$("edlg").close();openReg(curEv)};
 $("eclose").onclick=function(){$("edlg").close()};
 
-/* modal + validation: registration for one particular event */
 var dlg=$("dlg"),regEv=-1;
 function openReg(evIdx){var e=EV[+evIdx];regEv=+evIdx;$("fm").textContent="";$("rtitle").textContent="Register for "+e[0];$("einfo").textContent=fmtY(e[2])+", "+e[3]+" · "+e[4];dlg.showModal()}
 document.addEventListener("click",function(e){
